@@ -253,18 +253,13 @@
                         <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-violet-500 to-emerald-500"></div>
                         <div class="tilt-inner space-y-6">
                             <div class="flex items-center gap-4">
-                                <!-- Clickable Profile Photo Upload -->
-                                <label for="profile-photo-input" title="Click to upload your photo" class="relative group cursor-pointer p-[3px] rounded-2xl bg-gradient-to-br from-cyan-500 via-violet-500 to-emerald-500 shadow-lg block">
+                                <!-- Permanent Profile Photo (Set path inside PROFILE_PHOTO_URL in <script>) -->
+                                <div class="relative p-[3px] rounded-2xl bg-gradient-to-br from-cyan-500 via-violet-500 to-emerald-500 shadow-lg block">
                                     <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-[13px] bg-slate-900 flex items-center justify-center text-white text-2xl sm:text-3xl font-black overflow-hidden">
                                         <span id="profile-initials">NL</span>
                                         <img id="profile-photo-img" src="" alt="Niloy Profile Photo" class="hidden absolute inset-0 w-full h-full object-cover">
-                                        <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[10px] font-semibold text-cyan-300">
-                                            <i class="fa-solid fa-camera text-sm mb-0.5"></i>
-                                            Upload
-                                        </div>
                                     </div>
-                                    <input id="profile-photo-input" type="file" accept="image/*" class="hidden">
-                                </label>
+                                </div>
                                 <div>
                                     <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Niloy</h2>
                                     <p class="text-xs sm:text-sm font-medium text-cyan-600 dark:text-cyan-400">E-Commerce Ops Lead</p>
@@ -655,8 +650,17 @@
                         <div class="absolute inset-0 flex items-center justify-center font-black text-2xl text-cyan-500"><span class="count-up" data-target="95">0</span>%</div>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center justify-center gap-2">
-                        <img data-platform-logo="pathao" src="" alt="Pathao Logo" class="hidden w-7 h-7 rounded-full object-cover bg-white shadow-sm shrink-0">
-                        <span data-platform-fallback="pathao" class="w-7 h-7 rounded-full bg-white/90 text-slate-900 font-extrabold text-[10px] flex items-center justify-center shrink-0">P</span>
+                        <label for="upload-pathao" title="Click to upload your real Pathao image" class="relative cursor-pointer group flex items-center justify-center shrink-0">
+                            <img data-platform-logo="pathao" src="" alt="Pathao Logo" class="hidden w-7 h-7 rounded-full object-cover bg-white shadow-sm shrink-0">
+                            <span data-platform-fallback="pathao" class="w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0 group-hover:ring-2 group-hover:ring-cyan-400 transition-all overflow-hidden">
+                                <!-- Pathao emblem -->
+                                <svg viewBox="0 0 64 64" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M32 6C17.6 6 6 17.6 6 32c0 4.6 1.2 8.9 3.3 12.6L16 26.5c2.7-7.2 9.4-12 17-12 9.9 0 18 8.1 18 18s-8.1 18-18 18c-3.1 0-6-.8-8.5-2.2l-3.4 9.1C24.5 57.8 28.2 58 32 58c14.4 0 26-11.6 26-26S46.4 6 32 6z" fill="#e53935"/>
+                                    <circle cx="32" cy="32" r="9.5" fill="#e53935"/>
+                                </svg>
+                            </span>
+                            <input id="upload-pathao" type="file" accept="image/*" class="hidden" data-platform-upload="pathao">
+                        </label>
                         <span>Pathao</span>
                     </h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400">Expert • Highly Comfortable</p>
@@ -672,8 +676,19 @@
                         <div class="absolute inset-0 flex items-center justify-center font-black text-2xl text-emerald-500"><span class="count-up" data-target="90">0</span>%</div>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center justify-center gap-2">
-                        <img data-platform-logo="steadfast" src="" alt="Steadfast Logo" class="hidden w-7 h-7 rounded-lg object-cover bg-white shadow-sm shrink-0">
-                        <span data-platform-fallback="steadfast" class="w-7 h-7 rounded-lg bg-white/90 text-slate-900 font-extrabold text-[10px] flex items-center justify-center shrink-0">SF</span>
+                        <label for="upload-steadfast" title="Click to upload your real Steadfast image" class="relative cursor-pointer group flex items-center justify-center shrink-0">
+                            <img data-platform-logo="steadfast" src="" alt="Steadfast Logo" class="hidden w-7 h-7 rounded-lg object-cover bg-white shadow-sm shrink-0">
+                            <span data-platform-fallback="steadfast" class="w-7 h-7 rounded-lg bg-[#00c86b] flex items-center justify-center shadow-sm shrink-0 group-hover:ring-2 group-hover:ring-emerald-400 transition-all overflow-hidden">
+                                <!-- Steadfast kite emblem -->
+                                <svg viewBox="0 0 64 64" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 20h24L20 44V20z" fill="#ffffff"/>
+                                    <path d="M44 20L20 44h24c0-10-4-19-11-24h11z" fill="#ffffff" opacity="0.95"/>
+                                    <path d="M12 44l8 8v-8H12z" fill="#ffffff"/>
+                                    <path d="M22 42L42 22" stroke="#00c86b" stroke-width="3.5" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            <input id="upload-steadfast" type="file" accept="image/*" class="hidden" data-platform-upload="steadfast">
+                        </label>
                         <span>Steadfast</span>
                     </h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400">High Proficiency</p>
@@ -689,8 +704,17 @@
                         <div class="absolute inset-0 flex items-center justify-center font-black text-2xl text-emerald-500"><span class="count-up" data-target="80">0</span>%</div>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center justify-center gap-2">
-                        <img data-platform-logo="paperfly" src="" alt="Paperfly Logo" class="hidden w-7 h-7 rounded-lg object-cover bg-white shadow-sm shrink-0">
-                        <span data-platform-fallback="paperfly" class="w-7 h-7 rounded-lg bg-white/90 text-slate-900 font-extrabold text-[10px] flex items-center justify-center shrink-0">PF</span>
+                        <label for="upload-paperfly" title="Click to upload your real Paperfly image" class="relative cursor-pointer group flex items-center justify-center shrink-0">
+                            <img data-platform-logo="paperfly" src="" alt="Paperfly Logo" class="hidden w-7 h-7 rounded-lg object-contain bg-white shadow-sm shrink-0">
+                            <span data-platform-fallback="paperfly" class="w-7 h-7 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0 group-hover:ring-2 group-hover:ring-emerald-400 transition-all overflow-hidden">
+                                <!-- Paperfly plane emblem -->
+                                <svg viewBox="0 0 64 64" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="8,18 56,14 26,34" fill="#00a8e8"/>
+                                    <polygon points="26,34 56,14 34,48 28,39 18,46" fill="#0b4ea2"/>
+                                </svg>
+                            </span>
+                            <input id="upload-paperfly" type="file" accept="image/*" class="hidden" data-platform-upload="paperfly">
+                        </label>
                         <span>Paperfly</span>
                     </h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400">Merchant Ops</p>
@@ -707,7 +731,15 @@
                     </div>
                     <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center justify-center gap-2">
                         <img data-platform-logo="carrybee" src="" alt="CarryBee Logo" class="hidden w-7 h-7 rounded-lg object-cover bg-white shadow-sm shrink-0">
-                        <span data-platform-fallback="carrybee" class="w-7 h-7 rounded-lg bg-white/90 text-slate-900 font-extrabold text-[10px] flex items-center justify-center shrink-0">CB</span>
+                        <span data-platform-fallback="carrybee" class="w-7 h-7 rounded-lg bg-[#ffc600] flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+                            <!-- CarryBee bee emblem -->
+                            <svg viewBox="0 0 64 64" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="34" cy="36" rx="14" ry="11" fill="#222"/>
+                                <path d="M27 26v20M34 25v22M41 27v18" stroke="#ffc600" stroke-width="3"/>
+                                <ellipse cx="28" cy="20" rx="6" ry="9" transform="rotate(-25 28 20)" fill="#222"/>
+                                <ellipse cx="39" cy="19" rx="6" ry="8" transform="rotate(25 39 19)" fill="#222"/>
+                            </svg>
+                        </span>
                         <span>CarryBee</span>
                     </h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400">Intermediate</p>
@@ -721,8 +753,22 @@
                     <div>
                         <div class="flex justify-between items-center font-bold text-sm mb-2">
                             <span class="flex items-center gap-2.5">
-                                <img data-platform-logo="bizmation" src="" alt="BizMation Logo" class="hidden w-8 h-8 rounded-lg object-cover bg-white shadow-sm shrink-0">
-                                <span data-platform-fallback="bizmation" class="w-8 h-8 rounded-lg bg-white/90 text-slate-900 font-extrabold text-[10px] flex items-center justify-center shrink-0">BM</span>
+                                <label for="upload-bizmation" title="Click to upload your real BizMation image" class="relative cursor-pointer group flex items-center justify-center shrink-0">
+                                    <img data-platform-logo="bizmation" src="" alt="BizMation Logo" class="hidden w-8 h-8 rounded-lg object-cover bg-white shadow-sm shrink-0">
+                                    <span data-platform-fallback="bizmation" class="w-8 h-8 rounded-lg bg-[#00a642] flex items-center justify-center shadow-sm shrink-0 group-hover:ring-2 group-hover:ring-emerald-400 transition-all overflow-hidden">
+                                        <!-- BizMation emblem -->
+                                        <svg viewBox="0 0 64 64" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M18 14v28c0 6 4 10 10 10h12c6 0 10-4 10-10v-2h-5v2c0 3-2 5-5 5H28c-3 0-5-2-5-5V14h-5z" fill="#ffffff"/>
+                                            <path d="M23 24h17c6 0 10 4 10 10v2h-5v-2c0-3-2-5-5-5H23v-5z" fill="#ffffff"/>
+                                            <circle cx="30" cy="36" r="4" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                                            <circle cx="40" cy="36" r="4" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                                            <circle cx="30" cy="36" r="1.2" fill="#ffffff"/>
+                                            <circle cx="40" cy="36" r="1.2" fill="#ffffff"/>
+                                            <path d="M31 24a4 4 0 0 1 8 0" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                                        </svg>
+                                    </span>
+                                    <input id="upload-bizmation" type="file" accept="image/*" class="hidden" data-platform-upload="bizmation">
+                                </label>
                                 <span>BizMation</span>
                             </span>
                             <span class="text-cyan-500">99%</span>
@@ -732,8 +778,16 @@
                     <div>
                         <div class="flex justify-between items-center font-bold text-sm mb-2">
                             <span class="flex items-center gap-2.5">
-                                <img data-platform-logo="storex" src="" alt="StoreX Logo" class="hidden w-8 h-8 rounded-full object-cover bg-white shadow-sm shrink-0">
-                                <span data-platform-fallback="storex" class="w-8 h-8 rounded-full bg-white/90 text-slate-900 font-extrabold text-[10px] flex items-center justify-center shrink-0">SX</span>
+                                <label for="upload-storex" title="Click to upload your real StoreX image" class="relative cursor-pointer group flex items-center justify-center shrink-0">
+                                    <img data-platform-logo="storex" src="" alt="StoreX Logo" class="hidden w-8 h-8 rounded-full object-cover bg-white shadow-sm shrink-0">
+                                    <span data-platform-fallback="storex" class="w-8 h-8 rounded-full bg-white ring-2 ring-[#ffc629] flex items-center justify-center shadow-sm shrink-0 group-hover:ring-violet-400 transition-all overflow-hidden">
+                                        <!-- StoreX emblem -->
+                                        <span class="text-[9px] font-black tracking-tighter leading-none">
+                                            <span style="color:#ffc629;">st</span><span style="color:#1e1e1e;">X</span>
+                                        </span>
+                                    </span>
+                                    <input id="upload-storex" type="file" accept="image/*" class="hidden" data-platform-upload="storex">
+                                </label>
                                 <span>StoreX</span>
                             </span>
                             <span class="text-violet-500">80%</span>
@@ -743,10 +797,13 @@
                     <div>
                         <div class="flex justify-between items-center font-bold text-sm mb-2">
                             <span class="flex items-center gap-2.5">
-                                <img data-platform-logo="wordpress" src="" alt="WordPress Logo" class="hidden w-8 h-8 rounded-full object-cover bg-white shadow-sm shrink-0">
-                                <span data-platform-fallback="wordpress" class="w-8 h-8 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shrink-0">
-                                    <i class="fa-brands fa-wordpress text-base"></i>
-                                </span>
+                                <label for="upload-wordpress" title="Click to upload your real WordPress image" class="relative cursor-pointer group flex items-center justify-center shrink-0">
+                                    <img data-platform-logo="wordpress" src="" alt="WordPress Logo" class="hidden w-8 h-8 rounded-full object-cover bg-white shadow-sm shrink-0">
+                                    <span data-platform-fallback="wordpress" class="w-8 h-8 rounded-full bg-[#3858e9] flex items-center justify-center shadow-sm shrink-0 group-hover:ring-2 group-hover:ring-emerald-400 transition-all overflow-hidden">
+                                        <i class="fa-brands fa-wordpress text-white text-xl"></i>
+                                    </span>
+                                    <input id="upload-wordpress" type="file" accept="image/*" class="hidden" data-platform-upload="wordpress">
+                                </label>
                                 <span>WordPress</span>
                             </span>
                             <span class="text-emerald-500">70%</span>
@@ -885,64 +942,164 @@
 
     <!-- ==================== SCRIPTS ==================== -->
     <script>
-        // CV Download Link (replace with your Google Drive / PDF link)
-        const CV_URL = "#";
+        // ============================================================
+        // 0. PROFILE PHOTO (এখানে আপনার স্থায়ী প্রোফাইল ছবির পাথ বা লিংক বসান)
+        // ============================================================
+        const PROFILE_PHOTO_URL = "logos/niloy.jpg"; // <-- NILOY PROFILE PHOTO ADDED PIC
 
-        // Social & Platform Links (replace with your real profile URLs)
+        // ============================================================
+        // 1. CV DOWNLOAD LINK (এখানে আপনার Google Drive / PDF লিংক বসান)
+        // ============================================================
+        const CV_URL = "#"; // <-- REPLACE WITH YOUR CV LINK
+
+        // ============================================================
+        // 2. SOCIAL & JOB PLATFORM LINKS (এখানে আপনার প্রোফাইল লিংক বসান)
+        // ============================================================
         const SOCIAL_LINKS = {
-            facebook: "https://facebook.com/",
-            instagram: "https://instagram.com/",
-            github: "https://github.com/",
-            bdjobs: "https://mybdjobs.bdjobs.com/",
-            whatsapp: "https://wa.me/8801XXXXXXXXX",
-            linkedin: "https://linkedin.com/"
+            facebook:  "https://facebook.com/",          // <-- FACEBOOK LINK
+            instagram: "https://instagram.com/",         // <-- INSTAGRAM LINK
+            github:    "https://github.com/",            // <-- GITHUB LINK
+            bdjobs:    "https://mybdjobs.bdjobs.com/",   // <-- BDJOBS LINK
+            whatsapp:  "https://wa.me/8801XXXXXXXXX",    // <-- WHATSAPP LINK
+            linkedin:  "https://linkedin.com/"           // <-- LINKEDIN LINK
         };
 
-        // Real Courier & Platform Logo Images (paste your real image URL or local file path like "logos/pathao.png")
+        // ============================================================
+        // 3. COURIER & PLATFORM LOGOS (এখানে ছবির ফাইল পাথ বা লিংক বসান)
+        // ============================================================
         const PLATFORM_LOGOS = {
-            pathao: "logos/pathao.png",
-            steadfast: "logos/steadfast.png",
-            paperfly: "logos/paperfly.png",
-            carrybee: "logos/carrybee.png",
-            bizmation: "logos/bizmation.png",
-            storex: "logos/storex.png",
-            wordpress: "logos/wordpress.png"
+            pathao:    "logos/pathao.png",     // <-- PATHAO ADDED PIC
+            steadfast: "logos/steadfast.png",  // <-- STEADFAST ADDED PIC
+            paperfly:  "logos/paperfly.png",   // <-- PAPERFLY ADDED PIC
+            carrybee:  "logos/carrybee.png",   // <-- CARRYBEE ADDED PIC
+            bizmation: "logos/bizmation.png",  // <-- BIZMATION ADDED PIC
+            storex:    "logos/storex.png",     // <-- STOREX ADDED PIC
+            wordpress: "logos/wordpress.png"   // <-- WORDPRESS ADDED PIC
         };
 
-        // Read-only Brands & Ratings (paste your real image URL or local path in logoUrl, and real link in fbUrl)
-        // Tip: Any brand with an empty logoUrl shows its initials (like "SH" for Shehal) inside the circular ring.
+        // ============================================================
+        // 4. BRANDS & PAGES (এখানে প্রতিটি কোম্পানির ছবি ও ফেসবুক লিংক বসান)
+        // ============================================================
         const BRANDS_DATA = [
-            { id: "flex-outfit",      name: "Flex Outfit",      initials: "FO", role: "Courier Ops Management",    color: "from-slate-900 to-red-900",     logoUrl: "904936936_122146754373004858_6521034755909407856_n.jfif", fbUrl: "", rating: 4.0 },
-            { id: "tawfiq-mart",      name: "Tawfiq Mart",      initials: "TM", role: "Team Leader",               color: "from-slate-900 to-amber-600",   logoUrl: "451011280_448283054851066_8579300151238328205_n.jpg", fbUrl: "", rating: 3.5 },
-            { id: "time-trust",       name: "Time Trust",       initials: "TT", role: "Senior Courier Management", color: "from-slate-950 to-slate-700",   logoUrl: "657720311_1646925109659508_1070422894477483513_n.jpgg", fbUrl: "", rating: 5.0 },
-            { id: "shikor-minimal",   name: "Shikor Minimal",   initials: "SM", role: "Cash & Gents Counter Lead", color: "from-amber-500 to-orange-500",  logoUrl: "398249801_122117596160056517_9052833591839955291_n.jpg", fbUrl: "", rating: 4.5 }, // <-- Put logoUrl here (e.g. "logos/shikor-minimal.png")
-            { id: "al-barakah-attar", name: "Al Barakah Attar", initials: "AB", role: "Fragrance & Operations",    color: "from-amber-500 to-emerald-500", logoUrl: "645098358_122099013951260759_5247589777963325825_n.jpg", fbUrl: "", rating: 4.5 }, // <-- Put logoUrl here
-            { id: "aro-beshi",        name: "আরো বেশি",        initials: "AR", role: "F-Commerce",                color: "from-pink-500 to-violet-500",   logoUrl: "542678397_122127730652927827_3359440717305646021_n.jpg", fbUrl: "", rating: 4.0 }, // <-- Put logoUrl here
-            { id: "shehal",           name: "Sehal",           initials: "SH", role: "call center call center and customer support",             color: "from-emerald-500 to-teal-500",  logoUrl: "571662192_122252788328192629_6901784245668312224_n.jpg", fbUrl: "", rating: 3.5 }, // <-- Put logoUrl here (e.g. "logos/shehal.png")
-            { id: "hikmah-goods",     name: "Hikmah Goods",     initials: "HG", role: "Brand Partner",             color: "from-cyan-500 to-blue-600",     logoUrl: "480355581_122111436236730297_2334847015882164560_n.jpg", fbUrl: "", rating: 5.0 }  // <-- Put logoUrl here
+            {
+                id: "flex-outfit",
+                name: "Flex Outfit",
+                initials: "FO",
+                role: "Apparel Brand • Active",
+                rating: 4.0,
+                logoUrl: "logos/flex-outfit.png", // <-- FLEX OUTFIT ADDED PIC
+                fbUrl: ""                         // <-- FLEX OUTFIT FACEBOOK LINK
+            },
+            {
+                id: "tawfiq-mart",
+                name: "Tawfiq Mart",
+                initials: "TM",
+                role: "Team Leader Role",
+                rating: 3.5,
+                logoUrl: "logos/tawfiq-mart.png", // <-- TAWFIQ MART ADDED PIC
+                fbUrl: ""                         // <-- TAWFIQ MART FACEBOOK LINK
+            },
+            {
+                id: "time-trust",
+                name: "Time Trust",
+                initials: "TT",
+                role: "Senior Courier Management",
+                rating: 5.0,
+                logoUrl: "logos/time-trust.png",  // <-- TIME TRUST ADDED PIC
+                fbUrl: ""                         // <-- TIME TRUST FACEBOOK LINK
+            },
+            {
+                id: "shikor-minimal",
+                name: "Shikor Minimal",
+                initials: "SM",
+                role: "Cash & Counter Lead",
+                rating: 4.5,
+                logoUrl: "logos/shikor-minimal.png", // <-- SHIKOR MINIMAL ADDED PIC
+                fbUrl: ""                            // <-- SHIKOR MINIMAL FACEBOOK LINK
+            },
+            {
+                id: "al-barakah",
+                name: "Al Barakah Attar",
+                initials: "AB",
+                role: "Brand Partner",
+                rating: 4.5,
+                logoUrl: "logos/al-barakah.png",  // <-- AL BARAKAH ATTAR ADDED PIC
+                fbUrl: ""                         // <-- AL BARAKAH ATTAR FACEBOOK LINK
+            },
+            {
+                id: "aro-beshi",
+                name: "আরো বেশি",
+                initials: "আরো",
+                role: "Brand Partner",
+                rating: 4.0,
+                logoUrl: "logos/aro-beshi.png",   // <-- ARO BESHI ADDED PIC
+                fbUrl: ""                         // <-- ARO BESHI FACEBOOK LINK
+            },
+            {
+                id: "shehal",
+                name: "Shehal",
+                initials: "SH",
+                role: "Brand Partner",
+                rating: 3.5,
+                logoUrl: "logos/shehal.png",      // <-- SHEHAL ADDED PIC
+                fbUrl: ""                         // <-- SHEHAL FACEBOOK LINK
+            },
+            {
+                id: "hikmah-goods",
+                name: "Hikmah Goods",
+                initials: "HG",
+                role: "Brand Partner",
+                rating: 5.0,
+                logoUrl: "logos/hikmah-goods.png", // <-- HIKMAH GOODS ADDED PIC
+                fbUrl: ""                          // <-- HIKMAH GOODS FACEBOOK LINK
+            }
         ];
 
         document.addEventListener("DOMContentLoaded", () => {
-            // Year
-            const yearEl = document.getElementById("year");
-            if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-            // Apply Real Platform Logos when provided (auto-fallback if local file is missing in preview)
+            // Apply Real Platform Logos when provided (saved uploads take priority, auto-fallback if local file is missing in preview)
+            const PLATFORM_LOGO_KEY_PREFIX = "niloy_platform_logo_";
             Object.entries(PLATFORM_LOGOS).forEach(([key, url]) => {
-                if (!url) return;
                 const img = document.querySelector(`[data-platform-logo="${key}"]`);
                 const fallback = document.querySelector(`[data-platform-fallback="${key}"]`);
-                if (img) {
-                    img.onerror = () => {
-                        img.classList.add("hidden");
-                        if (fallback) fallback.classList.remove("hidden");
-                    };
-                    img.onload = () => {
-                        img.classList.remove("hidden");
+                if (!img) return;
+
+                let savedLogo = "";
+                try { savedLogo = localStorage.getItem(PLATFORM_LOGO_KEY_PREFIX + key) || ""; } catch (e) {}
+
+                const finalUrl = savedLogo || url;
+                if (!finalUrl) return;
+
+                img.onerror = () => {
+                    img.classList.add("hidden");
+                    if (fallback) fallback.classList.remove("hidden");
+                };
+                img.onload = () => {
+                    img.classList.remove("hidden");
+                    if (fallback) fallback.classList.add("hidden");
+                };
+                img.src = finalUrl;
+            });
+
+            // Handle interactive click-to-upload for Pathao, Steadfast & Paperfly demo
+            document.querySelectorAll("[data-platform-upload]").forEach(input => {
+                input.addEventListener("change", (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const key = input.dataset.platformUpload;
+                    const img = document.querySelector(`[data-platform-logo="${key}"]`);
+                    const fallback = document.querySelector(`[data-platform-fallback="${key}"]`);
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const dataUrl = ev.target.result;
+                        if (img) {
+                            img.src = dataUrl;
+                            img.classList.remove("hidden");
+                        }
                         if (fallback) fallback.classList.add("hidden");
+                        try { localStorage.setItem(PLATFORM_LOGO_KEY_PREFIX + key, dataUrl); } catch (err) {}
                     };
-                    img.src = url;
-                }
+                    reader.readAsDataURL(file);
+                });
             });
 
             // Apply CV Link
@@ -977,31 +1134,20 @@
                 link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
             });
 
-            // Profile Photo Upload Preview
-            const profileInput = document.getElementById("profile-photo-input");
+            // Apply Permanent Profile Photo from PROFILE_PHOTO_URL (no external upload)
             const profileImg = document.getElementById("profile-photo-img");
             const profileInitials = document.getElementById("profile-initials");
-            const PROFILE_KEY = "niloy_profile_photo_v1";
-            try {
-                const saved = localStorage.getItem(PROFILE_KEY);
-                if (saved) {
-                    profileImg.src = saved;
-                    profileImg.classList.remove("hidden");
-                    profileInitials.classList.add("hidden");
-                }
-            } catch (e) {}
-            profileInput.addEventListener("change", (e) => {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    profileImg.src = ev.target.result;
-                    profileImg.classList.remove("hidden");
-                    profileInitials.classList.add("hidden");
-                    try { localStorage.setItem(PROFILE_KEY, ev.target.result); } catch (err) {}
+            if (profileImg && PROFILE_PHOTO_URL) {
+                profileImg.onerror = () => {
+                    profileImg.classList.add("hidden");
+                    if (profileInitials) profileInitials.classList.remove("hidden");
                 };
-                reader.readAsDataURL(file);
-            });
+                profileImg.onload = () => {
+                    profileImg.classList.remove("hidden");
+                    if (profileInitials) profileInitials.classList.add("hidden");
+                };
+                profileImg.src = PROFILE_PHOTO_URL;
+            }
 
             // 3D Tilt Cards
             function initTiltCards() {
@@ -1023,30 +1169,58 @@
             }
 
             // Render Brands (Read-only for visitors; editable only inside BRANDS_DATA above)
+            const BRAND_SVG_FALLBACKS = {
+                "time-trust": `
+                    <svg viewBox="0 0 100 100" class="w-full h-full bg-[#060a0e]" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Watch Strap Top -->
+                        <path d="M24 18h14l2 14H22l2-14z" fill="#ffffff"/>
+                        <!-- Watch Strap Bottom -->
+                        <path d="M22 68h18l-2 14H24l-2-14z" fill="#ffffff"/>
+                        <!-- Watch Case & Crown -->
+                        <circle cx="31" cy="50" r="18" fill="#ffffff"/>
+                        <rect x="47" y="47" width="3" height="6" rx="1" fill="#ffffff"/>
+                        <!-- Watch Dial -->
+                        <circle cx="31" cy="50" r="13.5" fill="#060a0e"/>
+                        <!-- Watch Hands -->
+                        <path d="M31 50L25 46M31 50L39 44" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Brand Text -->
+                        <text x="54" y="46" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="400" letter-spacing="0.5">TIME</text>
+                        <text x="54" y="60" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="800" letter-spacing="0.3">TRUST</text>
+                        <text x="54" y="69" fill="#94a3b8" font-family="Inter, sans-serif" font-size="3.4" font-weight="500" letter-spacing="0.6">PREMIUM WATCHES</text>
+                    </svg>
+                `
+            };
+            const BRAND_LOGO_KEY_PREFIX = "niloy_brand_logo_";
             const brandsGrid = document.getElementById("brands-grid");
             function renderBrands() {
                 brandsGrid.innerHTML = "";
                 BRANDS_DATA.forEach(brand => {
                     const currentRating = brand.rating || 0;
-                    const logoSrc = brand.logoUrl || "";
+                    let savedBrandLogo = "";
+                    try { savedBrandLogo = localStorage.getItem(BRAND_LOGO_KEY_PREFIX + brand.id) || ""; } catch (e) {}
+                    const logoSrc = savedBrandLogo || brand.logoUrl || "";
                     const fbLink = brand.fbUrl || "#";
                     const hasFb = Boolean(brand.fbUrl);
+                    const fallbackHtml = BRAND_SVG_FALLBACKS[brand.id]
+                        ? BRAND_SVG_FALLBACKS[brand.id]
+                        : brand.initials;
                     const innerLogo = logoSrc
-                        ? `<img src="${logoSrc}" alt="${brand.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="hidden w-full h-full items-center justify-center">${brand.initials}</span>`
-                        : `<span class="flex w-full h-full items-center justify-center">${brand.initials}</span>`;
-                    const bgClass = "bg-slate-900 border border-white/10";
+                        ? `<img src="${logoSrc}" alt="${brand.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="hidden w-full h-full items-center justify-center">${fallbackHtml}</span>`
+                        : `<span class="flex w-full h-full items-center justify-center">${fallbackHtml}</span>`;
+                    const bgClass = brand.id === "time-trust" ? "bg-[#060a0e] border border-white/10" : "bg-slate-900 border border-white/10";
 
                     const card = document.createElement("div");
                     card.className = "tilt-card glass-card rounded-3xl p-6 flex flex-col items-center text-center group";
                     card.dataset.brandId = brand.id;
                     card.innerHTML = `
                         <div class="tilt-inner flex flex-col items-center w-full h-full">
-                            <div class="relative w-24 h-24 mb-4 flex items-center justify-center">
+                            <label for="upload-brand-${brand.id}" title="Click to upload ${brand.name} logo" class="relative w-24 h-24 mb-4 flex items-center justify-center cursor-pointer">
                                 <div class="brand-ring absolute inset-0 rounded-full p-[3px] opacity-85"></div>
                                 <div class="relative w-[88px] h-[88px] rounded-full ${bgClass} flex items-center justify-center text-white font-bold text-xl tracking-wide shadow-xl overflow-hidden">
                                     ${innerLogo}
                                 </div>
-                            </div>
+                                <input id="upload-brand-${brand.id}" type="file" accept="image/*" class="hidden" data-brand-upload="${brand.id}">
+                            </label>
                             <h3 class="font-bold text-slate-900 dark:text-white text-base">${brand.name}</h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-3">${brand.role}</p>
 
@@ -1078,6 +1252,20 @@
                         </div>
                     `;
                     brandsGrid.appendChild(card);
+                });
+
+                document.querySelectorAll("[data-brand-upload]").forEach(input => {
+                    input.addEventListener("change", (e) => {
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+                        const brandId = input.dataset.brandUpload;
+                        const reader = new FileReader();
+                        reader.onload = (ev) => {
+                            try { localStorage.setItem(BRAND_LOGO_KEY_PREFIX + brandId, ev.target.result); } catch (err) {}
+                            renderBrands();
+                        };
+                        reader.readAsDataURL(file);
+                    });
                 });
 
                 initTiltCards();
