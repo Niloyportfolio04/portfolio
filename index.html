@@ -863,15 +863,15 @@
                 <div class="lg:col-span-5 space-y-4">
                     <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
                         <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl"><i class="fa-solid fa-envelope"></i></div>
-                        <div><p class="text-xs text-slate-500 dark:text-slate-400">Email</p><p class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">your.email@example.com</p></div>
+                        <div><p class="text-xs text-slate-500 dark:text-slate-400">Email</p><p id="contact-email-display" class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">your.email@example.com</p></div>
                     </div>
                     <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
                         <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl"><i class="fa-brands fa-whatsapp"></i></div>
-                        <div><p class="text-xs text-slate-500 dark:text-slate-400">Phone / WhatsApp</p><p class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">+880 1XXX-XXXXXX</p></div>
+                        <div><p class="text-xs text-slate-500 dark:text-slate-400">Phone / WhatsApp</p><p id="contact-phone-display" class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">+880 1XXX-XXXXXX</p></div>
                     </div>
                     <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
                         <div class="w-12 h-12 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center text-xl"><i class="fa-solid fa-location-dot"></i></div>
-                        <div><p class="text-xs text-slate-500 dark:text-slate-400">Location</p><p class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Signboard, Narayanganj, Bangladesh</p></div>
+                        <div><p class="text-xs text-slate-500 dark:text-slate-400">Location</p><p id="contact-location-display" class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Signboard, Narayanganj, Bangladesh</p></div>
                     </div>
                 </div>
 
@@ -965,6 +965,15 @@
         };
 
         // ============================================================
+        // 2B. CONTACT INFO (এখানে আপনার Email, Phone/WhatsApp ও Location বসান)
+        // ============================================================
+        const CONTACT_INFO = {
+            email:    "ridoykhangmail.com",            // <-- CONTACT EMAIL
+            phone:    "+88001616532969",                  // <-- CONTACT PHONE / WHATSAPP
+            location: "House #48, Konapara, Jatrabari, Dhaka " // <-- CONTACT LOCATION
+        };
+
+        // ============================================================
         // 3. COURIER & PLATFORM LOGOS (এখানে ছবির ফাইল পাথ বা লিংক বসান)
         // ============================================================
         const PLATFORM_LOGOS = {
@@ -975,15 +984,6 @@
             bizmation: "logos/bizmation.png",  // <-- BIZMATION ADDED PIC
             storex:    "logos/storex.png",     // <-- STOREX ADDED PIC
             wordpress: "logos/wordpress.png"   // <-- WORDPRESS ADDED PIC
-         };
-
-        // ============================================================
-        // 2B. CONTACT INFO (এখানে আপনার Email, Phone/WhatsApp ও Location বসান)
-        // ============================================================
-        const CONTACT_INFO = {
-            email:    "ridoykhan0416@gmail.com",            // <-- CONTACT EMAIL
-            phone:    "8801616532969",                  // <-- CONTACT PHONE / WHATSAPP
-            location: "House #42,Al-Amin Road, Konabari, Jatrabari, Dhaka-1204, Bangladesh" // <-- CONTACT LOCATION
         };
 
         // ============================================================
@@ -1009,7 +1009,7 @@
                 fbUrl: "https://www.facebook.com/tawfiqmart"                         // <-- TAWFIQ MART FACEBOOK LINK
             },
             {
-                id: "timetrust",
+                id: "time-trust",
                 name: "Time Trust",
                 initials: "TT",
                 role: "Senior Courier Management",
@@ -1018,13 +1018,13 @@
                 fbUrl: "https://www.facebook.com/profile.php?id=61576455576331"                         // <-- TIME TRUST FACEBOOK LINK
             },
             {
-                id: "Shikor Mini Mall",
-                name: "Shikor Mini Mall",
+                id: "shikor-minimal",
+                name: "Shikor Minimal",
                 initials: "SM",
                 role: "Cash & Counter Lead",
                 rating: 4.5,
                 logoUrl: "398249801_122117596160056517_9052833591839955291_n.jpg", // <-- SHIKOR MINIMAL ADDED PIC
-                fbUrl: "https://www.facebook.com/profile.php?id=61551695523194"                            // <-- SHIKOR MINIMAL FACEBOOK LINK
+                fbUrl: "398249801_122117596160056517_9052833591839955291_n.jpg"                            // <-- SHIKOR MINIMAL FACEBOOK LINK
             },
             {
                 id: "al-barakah",
@@ -1045,13 +1045,13 @@
                 fbUrl: "https://www.facebook.com/AroBeshi"                         // <-- ARO BESHI FACEBOOK LINK
             },
             {
-                id: "shehal",
-                name: "Shehal",
+                id: "sehal",
+                name: "Sehal",
                 initials: "SH",
                 role: "Brand Partner",
                 rating: 3.5,
-                logoUrl: "571662192_122252788328192629_6901784245668312224_n.jpg",      // <-- SHEHAL ADDED PIC
-                fbUrl: ""                         // <-- SHEHAL FACEBOOK LINK
+                logoUrl: "571662192_122252788328192629_6901784245668312224",      // <-- SHEHAL ADDED PIC
+                fbUrl: "https://www.facebook.com/Sehalbd"                         // <-- SHEHAL FACEBOOK LINK
             },
             {
                 id: "hikmah-goods",
@@ -1120,6 +1120,14 @@
                 const el = document.getElementById(`link-${key}`);
                 if (el) el.href = url;
             });
+
+            // Apply Editable Contact Info (Email, Phone/WhatsApp, Location)
+            const emailEl = document.getElementById("contact-email-display");
+            const phoneEl = document.getElementById("contact-phone-display");
+            const locationEl = document.getElementById("contact-location-display");
+            if (emailEl && CONTACT_INFO.email) emailEl.textContent = CONTACT_INFO.email;
+            if (phoneEl && CONTACT_INFO.phone) phoneEl.textContent = CONTACT_INFO.phone;
+            if (locationEl && CONTACT_INFO.location) locationEl.textContent = CONTACT_INFO.location;
 
             // Dark/Light Mode Toggle
             const themeBtn = document.getElementById("theme-toggle");
@@ -1208,8 +1216,9 @@
                     let savedBrandLogo = "";
                     try { savedBrandLogo = localStorage.getItem(BRAND_LOGO_KEY_PREFIX + brand.id) || ""; } catch (e) {}
                     const logoSrc = savedBrandLogo || brand.logoUrl || "";
-                    const fbLink = brand.fbUrl || "#";
-                    const hasFb = Boolean(brand.fbUrl);
+                    const rawFbUrl = (brand.fbUrl || "").trim();
+                    const hasFb = Boolean(rawFbUrl);
+                    const fbLink = hasFb ? rawFbUrl : (SOCIAL_LINKS.facebook || "#");
                     const fallbackHtml = BRAND_SVG_FALLBACKS[brand.id]
                         ? BRAND_SVG_FALLBACKS[brand.id]
                         : brand.initials;
@@ -1249,7 +1258,8 @@
                             </div>
 
                             <!-- Facebook Page Link Button -->
-                            <a href="${fbLink}" ${hasFb ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="return false;" title="Add fbUrl inside BRANDS_DATA"'}
+                            <a href="${fbLink}" target="_blank" rel="noopener noreferrer"
+                               title="${hasFb ? 'Visit ' + brand.name + ' Facebook Page' : 'Add fbUrl in BRANDS_DATA to link this page'}"
                                class="mt-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200
                                ${hasFb
                                    ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/30 hover:bg-blue-500 hover:text-white hover:shadow-md hover:shadow-blue-500/25'
@@ -1371,5 +1381,13 @@
             animateCanvas();
         });
     </script>
+
+    <!-- ==================== QUICK CONTACT EDITOR (পেস্ট করলেই অ্যাক্টিভ হবে) ==================== -->
+    <script>
+['your@email.com', '+8801XXXXXXXXX', 'Dhaka, BD'].forEach((val, i) => {
+    const el = document.querySelectorAll('#contact-email-display,#contact-phone-display,#contact-location-display')[i];
+    if (el) el.textContent = val;
+});
+</script>
 </body>
 </html>
